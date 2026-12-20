@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>出差費隨手記｜公務出差旅費報告表、差旅費記帳小幫手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#f1f2f4);--mute:light-dark(#5a6070,#a4aab6);--soft:light-dark(#f2f3f5,#181c23);--line:light-dark(#d9dce2,#2a303a);--pri:light-dark(#0e1116,#f1f2f4);--onpri:light-dark(#ffffff,#0e1116);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--warnbg:light-dark(#fff4d6,#3a2c05);--warnink:light-dark(#6b4a00,#ffd56b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header.top{padding-bottom:0}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:20px;margin:32px 0 10px;font-weight:800}
+.sub{margin:8px 0 0;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#999)}
+svg.metro{display:block;width:100%;height:46px;margin-top:18px}
+button,.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:focus-visible,.btn:focus-within,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
+.dng{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.link{border:0;padding:8px 0;background:none;color:var(--mute)}
+input,textarea,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);font-weight:600}
+label>input,label>textarea,label>select{margin-top:4px;color:var(--ink);font-weight:400}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid{display:grid;gap:12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);font-weight:400;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.muted{color:var(--mute);font-size:14px}
+details{border-top:2px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}
+details>div{padding:4px 0 16px}
+/* current trip card */
+.card{background:var(--soft);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.card .big{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.05}
+.card h3{margin:0 0 4px;font-size:20px}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.quick button{flex-direction:column;gap:2px;padding:10px 4px;font-weight:600;border-width:0;background:var(--bg);border-left:6px solid var(--c)}
+.quick button small{font-weight:400;color:var(--mute);font-size:13px}
+.empty{text-align:left}
+/* trip list */
+.trips{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);align-items:center}
+.trow b{font-size:17px}
+.trow .amt{font-size:20px;font-weight:800;text-align:right}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--mute);margin-right:6px}
+.tag.due{background:var(--warnbg);color:var(--warnink)}
+.tag.ok{background:color-mix(in srgb,var(--green) 18%,transparent);color:light-dark(#00693b,#5fe0a3)}
+/* totals */
+.sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center;margin:18px 0 4px}
+.sum .tot{grid-column:1/-1;font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1}
+.bar{height:14px;border-radius:7px;background:var(--soft);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:7px}
+.sum span{font-size:14px;color:var(--mute);white-space:nowrap}
+/* metro list */
+.day{margin-top:18px}
+.day h4{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;border:0;border-radius:0;padding:8px 0;background:none;position:relative;min-height:56px;align-items:start}
+.st::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:6px;background:var(--c);opacity:.9}
+.st .dot{grid-row:1/3;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c);position:relative;z-index:1;margin-top:2px}
+.st.note .dot{border-style:dotted}
+.st .t{font-weight:600}
+.st .a{font-weight:800;font-size:17px;text-align:right}
+.st .s{grid-column:2/4;font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.warn{display:block;margin-top:4px;padding:4px 8px;border-radius:8px;background:var(--warnbg);color:var(--warnink);font-size:14px}
+/* report */
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.rep{border-collapse:collapse;font-size:14px;min-width:980px}
+.rep th,.rep td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.rep th{background:var(--soft);font-weight:600;white-space:nowrap}
+.rep td.n{text-align:right;white-space:nowrap}
+.rep tr.tot td{font-weight:800}
+.rhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px;font-size:14px;margin-bottom:10px}
+.rhead b{font-weight:600}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:18px max(16px,4vw) calc(18px + env(safe-area-inset-bottom,0px))}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-width:64px;padding:8px 10px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri);font-weight:600}
+.modes button{border-left:6px solid var(--c)}
+.picks{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.picks{align-items:center}.picks:empty{display:none}.picks>span{flex:none;font-size:13px;color:var(--mute)}
+.picks button{flex:none;font-size:14px;min-height:40px;border-radius:99px;padding:6px 12px}
+.sv h4{margin:12px 0 6px;font-size:15px}.sv .chips{display:flex;flex-wrap:wrap;gap:6px}.sv .chips span{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:99px;padding:2px 2px 2px 12px;font-size:14px}.sv .chips button{min-height:36px;min-width:36px;padding:0;border:0;background:none;color:var(--mute);font-size:18px;border-radius:50%}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:8px;align-items:end}
+.ft button{padding:0;min-width:0}
+#ef[data-t=transport] .lo,#ef[data-t=lodging] .tr,#ef[data-t=misc] .tr,#ef[data-t=misc] .lo,#ef[data-t=note] .tr,#ef[data-t=note] .lo,#ef[data-t=note] .am{display:none!important}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--pri);color:var(--onpri);padding:10px 16px;border-radius:12px;z-index:30;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+#toast button{min-height:36px;padding:4px 12px;background:transparent;color:inherit;border-color:currentColor}
+.rules li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.quick button{font-size:15px}}
+@media (prefers-reduced-motion:no-preference){.ov .sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+.txtprev{white-space:pre-wrap;word-break:break-word;font:14px/1.6 ui-monospace,Menlo,Consolas,"Noto Sans TC",monospace;background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;max-height:320px;overflow:auto}
+</style>
+
+<!-- ===== NoUploadWeb：搜尋、分享與 PWA 設定 ===== -->
+<meta property="og:site_name" content="NoUploadWeb">
+<meta name="description" content="免費的出差旅費記帳網頁：隨手記下高鐵、火車、計程車、住宿、雜費，自動整理成國內出差旅費報告表，可下載 CSV、複製到 Excel、匯出一天一行文字檔。免註冊、可離線，資料只存在你自己的瀏覽器。">
+<link rel="canonical" href="https://nouploadweb.com/travel-expense/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="出差費隨手記｜公務出差旅費報告表、差旅費記帳小幫手">
+<meta property="og:description" content="花了就記一筆，報帳時直接整理成國內出差旅費報告表。免註冊、可離線，資料不上傳。">
+<meta property="og:url" content="https://nouploadweb.com/travel-expense/">
+<meta property="og:image" content="https://nouploadweb.com/travel-expense/icon-512.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="出差費">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png" sizes="48x48">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "出差費隨手記",
+   "url": "https://nouploadweb.com/travel-expense/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "iOS, Android, Windows, macOS",
+   "inLanguage": "zh-TW",
+   "description": "花了就記一筆，報帳時直接整理成國內出差旅費報告表。免註冊、可離線，資料不上傳。",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TWD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "我的紀錄存在哪裡？換手機還會在嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳到任何伺服器。換手機、換瀏覽器或清除瀏覽器資料，紀錄就會不見。換之前請到「設定與說明 → 備份與換手機」按「下載備份檔」，到新手機再「從備份檔還原」。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "報告表可以直接交出去嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "表格是依國內出差旅費報支要點附表二的欄位整理，方便你謄寫或貼到機關的表格。送出前請照機關規定的格式核對，簽名欄要親簽。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "報支規定是依據什麼？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "依行政院修正、114 年 1 月 1 日生效的國內出差旅費報支要點。各機關若有補充規定，以機關會計單位的說明為準。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "沒有網路可以用嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "可以。打開過一次之後，沒有網路也能開啟和記帳。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "要收費或註冊嗎？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不用，免費使用，也不需要註冊。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+  /* NoUploadWeb 說明區、廣告空位、頁尾（顏色跟著本工具的文字色） */
+  .nuwx { max-width:760px; margin:48px auto 0; padding:0 18px calc(24px + env(safe-area-inset-bottom,0px)); font-size:15px; line-height:1.75; text-align:left;  }
+  .nuwx-info { padding-top:24px; border-top:1px solid rgba(127,127,127,.35); }
+  .nuwx h2 { font-size:19px; margin:0 0 10px; line-height:1.4; }
+  .nuwx h3 { font-size:16px; margin:16px 0 4px; line-height:1.4; }
+  .nuwx section { margin-bottom:28px; }
+  .nuwx ol, .nuwx ul { padding-left:1.3em; margin:0; }
+  .nuwx li { margin-bottom:6px; }
+  .nuwx p { margin:0 0 8px; }
+  .nuwx .nuwx-faq p { opacity:.8; }
+  .nuwx a { color:inherit; }
+  .nuwx-ad { margin:32px 0 0; }
+  .nuwx-ad:empty { display:none; }
+  .nuwx-foot { margin-top:32px; padding-top:20px; border-top:1px solid rgba(127,127,127,.35); font-size:14px; opacity:.9; }
+  .nuwx-foot h2 { font-size:16px; margin:0 0 6px; }
+  .nuwx-install { font:inherit; font-size:15px; min-height:40px; padding:6px 16px; border-radius:20px; border:1.5px solid currentColor; background:transparent; color:inherit; cursor:pointer; margin:4px 0 10px; }
+  .nuwx-install[hidden] { display:none; }
+
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <h1>出差費隨手記</h1>
+  <p class="sub">花了就記一筆，報帳時直接整理成出差旅費報告表。</p>
+  <span id="sync" class="pill" style="--c:#999">讀取中…</span>
+ </div>
+ <svg class="metro" viewBox="0 0 900 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 10 H300 L330 36 H620 L650 10 H900" fill="none" stroke="#ff7a00" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M0 22 H900" fill="none" stroke="#0a5cff" stroke-width="5" opacity=".35"/>
+  <circle cx="300" cy="10" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>
+  <circle cx="620" cy="36" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/>
+ </svg>
+</header>
+
+<main>
+<section id="home" class="band">
+ <div class="wrap">
+  <div id="now"></div>
+  <h2>出差紀錄</h2>
+  <div id="list" class="trips"></div>
+  <div class="btns"><button id="newTrip" class="pri" type="button">＋ 新增一趟出差</button></div>
+  <div class="btns">
+   <button id="h-txtdl" type="button" class="dl">全部出差匯出文字檔 .txt</button>
+   <button id="h-txtcp" type="button">複製全部出差文字</button>
+  </div>
+  <p class="muted" id="h-msg">一天一行：日期、各項目和金額、當天總計，最後加總全部金額。</p>
+
+  <h2>設定與說明</h2>
+  <details id="profBox">
+   <summary>報告表抬頭（姓名、職稱、職等）</summary>
+   <div class="grid">
+    <label>姓名<input id="p-name" autocomplete="name"></label>
+    <div class="row2"><label>職稱<input id="p-job" placeholder="例：科員"></label><label>職等<input id="p-grade" placeholder="例：委任第四職等"></label></div>
+    <label>我的出發地（記去程時自動填在起點，回程填在迄點）<input id="p-office" list="places" placeholder="新竹市"></label>
+   </div>
+  </details>
+  <details id="savedDet">
+   <summary>常用清單（填過的會自動記住）</summary>
+   <div><p class="muted">記帳時會出現在快選和自動完成裡。按 × 可以刪掉不要的項目。</p><div id="savedBox"></div></div>
+  </details>
+  <details>
+   <summary>備份與換手機</summary>
+   <div>
+    <p class="muted" id="storeNote"></p>
+    <div class="btns">
+     <button id="bk-dl" type="button">下載備份檔 .json</button>
+     <button id="bk-cp" type="button">複製備份文字</button>
+     <label class="btn">從備份檔還原<input id="bk-file" type="file" accept=".json,application/json" hidden></label>
+    </div>
+    <label style="margin-top:12px">或把備份文字貼在這裡<textarea id="bk-paste" rows="3" placeholder="貼上之前複製的備份文字"></textarea></label>
+    <div class="btns"><button id="bk-in" type="button">還原貼上的備份</button></div>
+    <p class="muted" id="bk-msg"></p>
+   </div>
+  </details>
+  <details>
+   <summary>報支規定速查</summary>
+   <div>
+    <ul class="rules">
+     <li><b>雜費</b>：每日上限 400 元。</li>
+     <li><b>住宿費</b>：每日上限平日 3,500 元、假日 4,500 元；出差地距機關 60 公里以上且實際住宿才可報（未滿 60 公里要事前經機關核准）。假日指放假日及放假日前一天，不含放假最後一天。</li>
+     <li><b>同一地點超過一個月</b>：超過一個月未滿二個月的部分打八折，二個月以上的部分打七折。</li>
+     <li><b>高鐵、火車</b>：一般人員搭標準車廂，依實際搭乘的票價報支；搭高鐵、飛機要附票根或購票證明（當日往返可免）。</li>
+     <li><b>計程車</b>：公車、客運到得了的地方，除非業務需要並經機關核准，不能報計程車費。</li>
+     <li><b>自己開車、騎車</b>：汽車每公里 3 元、機車每公里 2 元，不得另報油錢、過路費、停車費。</li>
+     <li><b>報帳期限</b>：出差結束後 15 日內，填出差旅費報告表連同單據送審。</li>
+    </ul>
+    <p class="muted">依據：國內出差旅費報支要點（行政院 113 年 5 月 16 日院授主預字第 1130101358 號函修正，114 年 1 月 1 日生效），全文見<a href="https://www-ws.gov.taipei/001/Upload/367/relfile/45756/9326696/390ef2d4-29b1-4950-be76-1a82f67cba3a.pdf">臺北市政府公告的要點全文</a>。地方政府準用這份要點，新竹市政府如有補充規定，以市府會計室說明為準。網頁上的提醒只是提醒，不會擋你存檔。</p>
+   </div>
+  </details>
+ </div>
+</section>
+
+<section id="trip" class="band" hidden>
+ <div class="wrap">
+  <button id="back" class="link" type="button">← 所有出差</button>
+  <div class="grid">
+   <label>出差事由<input id="t-title" list="titles" placeholder="例：參加動員業務講習"></label>
+   <div class="picks" id="t-titlechips"></div>
+   <label>出差地點<input id="t-place" list="dests" placeholder="例：臺北市"></label>
+   <div class="picks" id="t-destchips"></div>
+   <div class="row2"><label>開始日期<input id="t-start" type="date"></label><label>結束日期<input id="t-end" type="date"></label></div>
+   <label class="chk"><input id="t-claimed" type="checkbox"> 這趟已經報帳了</label>
+  </div>
+  <div id="t-sum"></div>
+  <div class="quick" id="t-quick"></div>
+  <div id="t-list"></div>
+
+  <h2>筆記</h2>
+  <textarea id="t-note" rows="6" placeholder="會議地點、聯絡人、還沒拿到的單據、要跟會計確認的事…"></textarea>
+  <div class="btns">
+   <label class="btn">匯入文字檔 .txt<input id="t-txt" type="file" accept=".txt,text/plain" hidden></label>
+   <button id="t-notedl" type="button" class="dl">下載筆記 .txt</button>
+   <button id="t-notecp" type="button">複製筆記</button>
+  </div>
+
+  <h2>一天一行文字檔</h2>
+  <p class="muted">每天一行：日期、各項目和金額、當天總計，最後加總全部金額。</p>
+  <pre id="t-txtprev" class="txtprev"></pre>
+  <div class="btns">
+   <button id="t-txtdl" type="button" class="pri dl">下載文字檔 .txt</button>
+   <button id="t-txtcp" type="button">複製文字</button>
+  </div>
+  <p class="muted" id="t-txtmsg"></p>
+
+  <h2>國內出差旅費報告表</h2>
+  <p class="muted">依附表二欄位整理。送出前請照機關的表格核對，簽名欄留白給你親簽。</p>
+  <div id="t-head" class="rhead"></div>
+  <div class="scroll"><table id="t-rep" class="rep"></table></div>
+  <div class="btns">
+   <button id="x-html" type="button" class="pri dl">下載報告表（可列印）</button>
+   <button id="x-csv" type="button" class="dl">下載 CSV</button>
+   <button id="x-tsv" type="button">複製表格（貼到 Excel）</button>
+  </div>
+  <p class="muted" id="x-msg"></p>
+  <div class="btns" style="margin-top:32px"><button id="t-del" class="dng" type="button">刪除這趟出差</button></div>
+ </div>
+</section>
+</main>
+
+<div id="sheet" class="ov" hidden>
+ <form id="ef" class="sheet grid" data-t="transport" novalidate>
+  <div class="seg" id="f-types" role="group" aria-label="種類"></div>
+  <label>日期<input id="f-date" type="date"></label>
+  <div class="picks" id="f-picks"></div>
+  <div class="tr grid">
+   <div class="seg" id="f-dirs" role="group" aria-label="去回程"></div>
+   <div class="seg modes" id="f-modes" role="group" aria-label="交通工具"></div>
+   <div class="ft">
+    <label>起點<input id="f-from" list="places" placeholder="例：新竹市"></label>
+    <button id="f-swap" type="button" aria-label="起訖對調">⇄</button>
+    <label>迄點<input id="f-to" list="places" placeholder="例：高鐵新竹站"></label>
+   </div>
+   <div class="picks" id="f-pchips"></div>
+   <label id="kmRow">公里數<input id="f-km" inputmode="decimal" placeholder="來回或單程的必要路程"></label>
+  </div>
+  <div class="lo row2">
+   <label>晚數<input id="f-nights" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+   <label class="chk" style="align-self:end"><input id="f-hol" type="checkbox"> 假日住宿</label>
+  </div>
+  <label class="am">金額（元）<input id="f-amt" inputmode="numeric" placeholder="0"></label>
+  <div class="am row2">
+   <label class="chk"><input id="f-receipt" type="checkbox"> 有票根／單據</label>
+   <label>單據號數<input id="f-rno" placeholder="選填"></label>
+  </div>
+  <label><span id="memoLbl">備註</span><textarea id="f-memo" rows="3" placeholder="例：會議地點、和誰一起、為什麼搭計程車"></textarea></label>
+  <div id="f-warn"></div>
+  <div class="btns">
+   <button id="f-save" class="pri" type="submit">儲存</button>
+   <button id="f-ret" type="button">儲存並記回程</button>
+   <button id="f-cancel" type="button">取消</button>
+   <button id="f-del" class="dng" type="button" hidden>刪除</button>
+  </div>
+ </form>
+</div>
+<datalist id="places"></datalist><datalist id="titles"></datalist><datalist id="dests"></datalist>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const p=String(s||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):new Date()};
+const WK='日一二三四五六';
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()+'（'+WK[d.getDay()]+'）'};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const num=v=>{const n=parseFloat(String(v??'').replace(/[,，$元\s]/g,''));return isFinite(n)?n:0};
+const money=n=>'$'+Math.round(n||0).toLocaleString('zh-TW');
+const plain=n=>Math.round(n||0).toLocaleString('zh-TW');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const CAP={misc:400,lodge:3500,hol:4500};
+const MODES=[
+ {k:'高鐵',col:'air',c:'#ff7a00'},
+ {k:'火車',col:'train',c:'#0a5cff'},
+ {k:'捷運',col:'bus',c:'#e6261f'},
+ {k:'公車客運',col:'bus',c:'#00a05a'},
+ {k:'計程車',col:'bus',c:'#ffb400'},
+ {k:'飛機',col:'air',c:'#3fa9f5'},
+ {k:'船舶',col:'ship',c:'#0aa3a3'},
+ {k:'公共自行車',col:'bike',c:'#8fc31f'},
+ {k:'自用汽車',col:'car',c:'#6b7280',rate:3},
+ {k:'自用機車',col:'moto',c:'#9aa0aa',rate:2}];
+const MODE=Object.fromEntries(MODES.map(m=>[m.k,m]));
+const COLS=[['air','飛機及高鐵'],['bus','汽車及捷運'],['train','火車'],['ship','船舶'],['bike','公共自行車'],['car','駕駛自用或自行租賃汽車'],['moto','駕駛自用或自行租賃機車']];
+const TYPES=[['transport','交通','#0a5cff'],['lodging','住宿','#0e1116'],['misc','雜費','#ffb400'],['note','筆記','#9aa0aa']];
+const TYPE=Object.fromEntries(TYPES.map(t=>[t[0],t]));
+const DIRS=['去程','回程','當地','其他'];
+
+/* ---------- state & storage ---------- */
+const S={trips:{},profile:{name:'',job:'',grade:'',office:'新竹市',v:2},saved:null,synced:{},dels:[],view:'home',tripId:null};
+const LK='travel-expense:data';
+let hasLS=true;
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j){S.trips=j.trips||{};S.profile={...S.profile,...(j.profile||{})};S.synced=j.synced||{};S.dels=Array.isArray(j.dels)?j.dels:[];S.saved=j.saved?cleanSaved(j.saved):null}}catch(e){hasLS=false}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify({trips:S.trips,profile:S.profile,synced:S.synced,dels:S.dels,saved:S.saved}))}catch(e){hasLS=false}}
+
+let COL=null,dbState='connecting';
+const Q=new Set(),W=new Set(),GONE=new Set();
+function setSync(st){
+ dbState=st;
+ const m={ok:['#00a05a','已同步：手機和電腦打開都看得到'],connecting:['#ffb400','連線中…'],slow:['#ffb400','還連不上雲端，先顯示這台裝置上的紀錄'],local:['#9aa0aa','只存在這台裝置的瀏覽器，記得定期備份'],error:['#e6261f','同步中斷，新紀錄先存在這台裝置']}[st]||['#999',''];
+ const el=$('#sync');el.style.setProperty('--c',m[0]);el.textContent=m[1];
+ $('#storeNote').textContent=st==='ok'?'紀錄存在你的 Claude 帳號裡，只有你看得到，換手機或用電腦打開這個網頁都在。備份檔是多一層保險。':'紀錄只存在這台裝置的瀏覽器，不會上傳。清除瀏覽器資料或換手機前，先下載備份檔。';
+}
+function queue(id){if(!COL)return;Q.add(id);flush(id)}
+async function flush(id){
+ if(W.has(id))return;W.add(id);
+ try{while(Q.has(id)){Q.delete(id);
+  const body=id==='_profile'?{kind:'profile',...S.profile}:id==='_saved'?{kind:'saved',...S.saved}:S.trips[id];
+  const ref=COL.doc(id);
+  try{
+   if(body){await ref.set(clone(body));S.synced[id]=1}
+   else{GONE.add(id);await ref.delete();delete S.synced[id];S.dels=S.dels.filter(x=>x!==id)}
+   saveLocal();
+  }catch(e){
+   const c=e&&e.code;
+   if(c==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*1200));Q.add(id);continue}
+   if(c==='quota_exceeded'){toast('雲端空間滿了，這筆先存在這台裝置。可以刪掉舊的出差再試。')}
+   else{COL=null;setSync(c==='invalid_argument'||c==='revoked'||c==='not_granted'?'local':'error')}
+   break;
+  }
+ }}finally{W.delete(id)}
+}
+function touch(t){t.updated=Date.now();S.trips[t.id]=t;saveLocal();queue(t.id)}
+function onSnap(snap){
+ const seen=new Set();
+ for(const d of snap.docs){
+  const id=d.id;seen.add(id);
+  if(Q.has(id)||W.has(id)||GONE.has(id)||S.dels.includes(id))continue;
+  const b=d.data();if(!b)continue;
+  if(id==='_profile'){const {kind,...p}=b;const old=!p.v;if(old){if(!p.office||p.office==='新竹市政府')p.office='新竹市';p.v=2}S.profile={...S.profile,...p};S.synced[id]=1;if(old)queue(id);continue}
+  if(id==='_saved'){const dbs=cleanSaved(b);if(!S.synced[id]&&S.saved){S.saved=mergeSaved(dbs,S.saved);S.synced[id]=1;queue(id)}else{S.saved=dbs;S.synced[id]=1}continue}
+  if(b.kind!=='trip')continue;
+  const loc=S.trips[id];
+  if(loc&&!S.synced[id]&&(loc.updated||0)>(b.updated||0)){queue(id);continue}
+  if(loc&&(loc.updated||0)>(b.updated||0)){queue(id);continue}
+  S.trips[id]=sanitizeTrip(clone(b));S.synced[id]=1;
+ }
+ if(!snap.metadata.fromCache){
+  for(const id of Object.keys(S.trips))if(!seen.has(id)&&S.synced[id]&&!Q.has(id)&&!W.has(id)){delete S.trips[id];delete S.synced[id]}
+ }
+ saveLocal();render(true);
+}
+async function initDb(){
+ setSync('connecting');
+ const timer=setTimeout(()=>{if(dbState==='connecting')setSync('slow')},10000);
+ try{
+  if(!window.claude||!window.claude.use){clearTimeout(timer);setSync('local');return}
+  const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  const id=user&&user.id?await user.id():null;
+  if(!db||!id){clearTimeout(timer);setSync('local');return}
+  COL=db.collection('data/users/'+id);
+  let first=true;
+  COL.onSnapshot(snap=>{
+   onSnap(snap);
+   if(!snap.metadata.fromCache){clearTimeout(timer);if(COL)setSync('ok');
+    if(first){first=false;for(const tid of Object.keys(S.trips))if(!S.synced[tid])queue(tid);for(const did of S.dels.slice())if(!S.trips[did])queue(did);
+     if(!S.synced._profile)queue('_profile');if(!S.synced._saved)queue('_saved')}}
+  },()=>{clearTimeout(timer);COL=null;setSync('error')});
+ }catch(e){clearTimeout(timer);setSync('local')}
+}
+
+/* ---------- model helpers ---------- */
+function sanitizeEntry(e){
+ if(!e||typeof e!=='object')return null;
+ const o={id:String(e.id||uid()),type:TYPE[e.type]?e.type:'note',date:/^\d{4}-\d{2}-\d{2}$/.test(e.date)?e.date:today(),time:String(e.time||''),dir:DIRS.includes(e.dir)?e.dir:'去程',mode:MODE[e.mode]?e.mode:'高鐵',from:String(e.from||''),to:String(e.to||''),km:num(e.km),amount:num(e.amount),receipt:!!e.receipt,rno:String(e.rno||''),nights:Math.max(1,Math.round(num(e.nights)||1)),hol:!!e.hol,memo:String(e.memo||''),created:Number(e.created)||Date.now()};
+ return o;
+}
+function sanitizeTrip(t){
+ return {id:String(t.id),kind:'trip',title:String(t.title||''),place:String(t.place||''),start:/^\d{4}-\d{2}-\d{2}$/.test(t.start)?t.start:today(),end:/^\d{4}-\d{2}-\d{2}$/.test(t.end)?t.end:(t.start||today()),note:String(t.note||''),claimed:!!t.claimed,entries:(Array.isArray(t.entries)?t.entries:[]).map(sanitizeEntry).filter(Boolean),created:Number(t.created)||Date.now(),updated:Number(t.updated)||0};
+}
+const cmpE=(a,b)=>a.date.localeCompare(b.date)||String(a.time).localeCompare(String(b.time))||a.created-b.created;
+function totals(t){
+ const r={transport:0,lodging:0,misc:0,all:0};
+ for(const e of t.entries){if(e.type==='note')continue;r[e.type]+=e.amount;r.all+=e.amount}
+ return r;
+}
+function status(t){
+ if(t.claimed)return{k:'ok',txt:'已報帳'};
+ const td=today();
+ if(td<=t.end&&td>=t.start)return{k:'',txt:'出差中'};
+ if(td<t.start)return{k:'',txt:'還沒出發'};
+ const dl=addDays(t.end,15),left=diff(td,dl);
+ return{k:'due',txt:left>=0?'待報帳・'+md(dl)+'前（剩 '+left+' 天）':'待報帳・期限 '+md(dl)+' 已過'};
+}
+function sortedTrips(){return Object.values(S.trips).sort((a,b)=>b.start.localeCompare(a.start)||b.created-a.created)}
+function currentTrip(){
+ const td=today(),ts=sortedTrips();
+ return ts.find(t=>t.start<=td&&td<=t.end)||ts.find(t=>!t.claimed&&diff(t.end,td)<=1)||null;
+}
+function warnings(t,e,others){
+ const w=[];
+ if(e.type==='transport'){
+  if(e.mode==='計程車')w.push('計程車費要業務需要並經機關核准才能報，記得在備註寫原因。');
+  if(MODE[e.mode]?.rate)w.push('依公里數計算（汽車每公里 3 元、機車每公里 2 元），不能另報油錢、過路費、停車費。');
+  if((e.mode==='高鐵'||e.mode==='飛機')&&!e.receipt&&t.start!==t.end)w.push('高鐵、飛機要附票根或購票證明，記得留著。');
+ }
+ if(e.type==='lodging'&&e.amount>0){
+  const per=e.amount/Math.max(1,e.nights),cap=e.hol?CAP.hol:CAP.lodge;
+  if(per>cap)w.push('每晚 '+money(per)+'，超過'+(e.hol?'假日':'平日')+'上限 '+money(cap)+'。');
+ }
+ if(e.type==='misc'){
+  const day=(others||t.entries).filter(x=>x.type==='misc'&&x.date===e.date&&x.id!==e.id).reduce((s,x)=>s+x.amount,0)+e.amount;
+  if(day>CAP.misc)w.push('這天雜費合計 '+money(day)+'，超過每日上限 '+money(CAP.misc)+'。');
+ }
+ if(e.type!=='note'&&(e.date<t.start||e.date>t.end))w.push('日期不在這趟出差期間內。');
+ return w;
+}
+
+/* ---------- saved lists ---------- */
+const SK=['place','title','dest'];
+const emptySaved=()=>({place:[],title:[],dest:[],route:[],item:[]});
+function cleanSaved(x){
+ const o=emptySaved();if(!x||typeof x!=='object')return o;
+ for(const k of SK)o[k]=[...new Set((Array.isArray(x[k])?x[k]:[]).map(v=>String(v).trim()).filter(Boolean))].slice(0,80);
+ o.route=(Array.isArray(x.route)?x.route:[]).filter(v=>v&&MODE[v.mode]).map(v=>({mode:v.mode,from:String(v.from||''),to:String(v.to||''),amount:num(v.amount),km:num(v.km),n:Number(v.n)||1,last:Number(v.last)||0})).slice(0,60);
+ o.item=(Array.isArray(x.item)?x.item:[]).filter(v=>v&&(v.type==='lodging'||v.type==='misc')).map(v=>({type:v.type,amount:num(v.amount),memo:String(v.memo||''),n:Number(v.n)||1,last:Number(v.last)||0})).slice(0,40);
+ return o;
+}
+const rKey=v=>v.mode+'|'+v.from+'|'+v.to,iKey=v=>v.type+'|'+v.amount+'|'+v.memo;
+function mergeSaved(a,b){
+ const o=cleanSaved(a);
+ for(const k of SK)for(const v of b[k])if(!o[k].includes(v))o[k].push(v);
+ for(const v of b.route)if(!o.route.some(x=>rKey(x)===rKey(v)))o.route.push(v);
+ for(const v of b.item)if(!o.item.some(x=>iKey(x)===iKey(v)))o.item.push(v);
+ return cleanSaved(o);
+}
+function addStr(k,v){v=String(v||'').trim();if(!v)return false;const a=S.saved[k],i=a.indexOf(v);if(i===0)return false;if(i>0)a.splice(i,1);a.unshift(v);if(a.length>80)a.length=80;return true}
+function commitSaved(){S.saved.route=S.saved.route.slice(0,60);S.saved.item=S.saved.item.slice(0,40);saveLocal();queue('_saved')}
+function rememberEntry(e,noCommit){
+ let ch=false;const now=e.created||Date.now();
+ if(e.type==='transport'){
+  ch=addStr('place',e.from)||ch;ch=addStr('place',e.to)||ch;
+  if(e.from||e.to){const v=S.saved.route.find(x=>rKey(x)===rKey(e));
+   if(v){v.n++;v.last=now;v.amount=e.amount;v.km=e.km}else S.saved.route.unshift({mode:e.mode,from:e.from,to:e.to,amount:e.amount,km:e.km,n:1,last:now});ch=true}
+ }
+ if((e.type==='lodging'||e.type==='misc')&&e.amount>0){const v=S.saved.item.find(x=>iKey(x)===iKey(e));
+  if(v){v.n++;v.last=now}else S.saved.item.unshift({type:e.type,amount:e.amount,memo:e.memo,n:1,last:now});ch=true}
+ if(ch&&!noCommit)commitSaved();
+}
+function seedSaved(){
+ S.saved=emptySaved();
+ addStr('place','新竹火車站');addStr('place','高鐵新竹站');
+ const ts=Object.values(S.trips).sort((a,b)=>a.start.localeCompare(b.start));
+ for(const t of ts){addStr('title',t.title);addStr('dest',t.place);for(const e of t.entries.slice().sort(cmpE))rememberEntry(e,true)}
+ addStr('place',S.profile.office||'新竹市');
+ saveLocal();
+}
+const byUse=(a,b)=>b.n-a.n||b.last-a.last;
+function renderSaved(){
+ const sv=S.saved;if(!sv)return;
+ const grp=(title,k,items,label)=>'<h4>'+title+'</h4><div class="chips">'+(items.length?items.map((v,i)=>'<span>'+esc(label(v))+'<button type="button" data-unsave="'+k+'|'+i+'" aria-label="刪除 '+esc(label(v))+'">×</button></span>').join(''):'<span class="muted" style="background:none;padding:0">還沒有</span>')+'</div>';
+ $('#savedBox').innerHTML='<div class="sv">'+
+  grp('交通路線','route',sv.route,v=>v.mode+' '+(v.from||'?')+'→'+(v.to||'?')+(v.amount?' '+money(v.amount):''))+
+  grp('起訖地點','place',sv.place,v=>v)+
+  grp('出差事由','title',sv.title,v=>v)+
+  grp('出差地點','dest',sv.dest,v=>v)+
+  grp('住宿、雜費','item',sv.item,v=>(v.type==='lodging'?'住宿 ':'雜費 ')+money(v.amount)+(v.memo?' '+v.memo:''))+'</div>';
+}
+function unsave(key){
+ const [k,i]=key.split('|'),a=S.saved[k];if(!a||!a[+i])return;
+ const [gone]=a.splice(+i,1);commitSaved();render();
+ toast('已從常用清單刪除。',()=>{a.splice(+i,0,gone);commitSaved();render()});
+}
+
+/* ---------- report ---------- */
+function reportRows(t){
+ const es=t.entries.filter(e=>e.type!=='note').slice().sort(cmpE);
+ const dates=[...new Set(es.map(e=>e.date))];
+ const rows=[];let first=true;
+ for(const d of dates){
+  const day=es.filter(e=>e.date===d);
+  const tr=day.filter(e=>e.type==='transport');
+  const lo=day.filter(e=>e.type==='lodging'),mi=day.filter(e=>e.type==='misc');
+  const list=tr.length?tr:[null];
+  list.forEach((e,i)=>{
+   const r={date:d,route:'',work:'',cols:{},lodge:0,misc:0,rno:[],note:[]};
+   if(e){
+    r.route=(e.from||'?')+'—'+(e.to||'?');
+    r.cols[MODE[e.mode].col]=e.amount;
+    if(e.rno)r.rno.push(e.rno);
+    const tag=e.dir==='其他'?'':e.dir;
+    const modeTxt=MODE[e.mode].rate?e.mode+(e.km?' '+e.km+' 公里':''):e.mode;
+    r.note.push([tag,modeTxt].filter(Boolean).join(' ')+(e.memo?'：'+e.memo:''));
+   }else r.route=t.place||'';
+   if(i===0){
+    r.lodge=lo.reduce((s,x)=>s+x.amount,0);r.misc=mi.reduce((s,x)=>s+x.amount,0);
+    for(const x of lo.concat(mi)){if(x.rno)r.rno.push(x.rno);if(x.memo)r.note.push((x.type==='lodging'?'住宿':'雜費')+'：'+x.memo)}
+   }
+   r.work=first?t.title:'';first=false;
+   r.total=Object.values(r.cols).reduce((s,x)=>s+x,0)+r.lodge+r.misc;
+   rows.push(r);
+  });
+ }
+ return rows;
+}
+const HEAD=['月','日','起訖地點','工作記要',...COLS.map(c=>c[1]),'住宿費','住宿費加計交通費（套裝行程）','雜費','單據號數','總計','備註'];
+function rowCells(r){const d=pd(r.date);return [d.getMonth()+1,d.getDate(),r.route,r.work,...COLS.map(c=>r.cols[c[0]]||''),r.lodge||'','',r.misc||'',r.rno.join('、'),r.total||'',r.note.join('；')]}
+function totalCells(rows){const s=k=>rows.reduce((a,r)=>a+(r.cols[k]||0),0);const L=rows.reduce((a,r)=>a+r.lodge,0),M=rows.reduce((a,r)=>a+r.misc,0),T=rows.reduce((a,r)=>a+r.total,0);return ['','','合計','',...COLS.map(c=>s(c[0])||''),L||'','',M||'','',T||'','']}
+function headInfo(t){
+ const p=S.profile,days=diff(t.start,t.end)+1,rc=t.entries.filter(e=>e.type!=='note'&&e.receipt).length;
+ const roc=s=>{const d=pd(s);return (d.getFullYear()-1911)+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'};
+ return [['姓名',p.name],['職稱',p.job],['職等',p.grade],['出差事由',t.title],['出差起訖日期',roc(t.start)+' 至 '+roc(t.end)],['共計日數',days+' 日'],['附單據張數',rc+' 張']];
+}
+function renderReport(t){
+ $('#t-head').innerHTML=headInfo(t).map(([k,v])=>'<div><b>'+esc(k)+'</b>　'+esc(v||'（未填）')+'</div>').join('');
+ const rows=reportRows(t);
+ const numIdx=new Set([0,1,4,5,6,7,8,9,10,11,12,13,15]);
+ const td=(c,i)=>'<td'+(numIdx.has(i)?' class="n"':'')+'>'+esc(typeof c==='number'&&i>3?plain(c):c)+'</td>';
+ $('#t-rep').innerHTML='<thead><tr>'+HEAD.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+  (rows.length?rows.map(r=>'<tr>'+rowCells(r).map(td).join('')+'</tr>').join('')+'<tr class="tot">'+totalCells(rows).map(td).join('')+'</tr>':'<tr><td colspan="'+HEAD.length+'">還沒有花費紀錄。</td></tr>')+'</tbody>';
+}
+const csvQ=v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+function buildCSV(t){
+ const rows=reportRows(t),out=[['國內出差旅費報告表'],...headInfo(t),[],HEAD,...rows.map(rowCells),totalCells(rows)];
+ return '\ufeff'+out.map(r=>r.map(csvQ).join(',')).join('\r\n');
+}
+function buildTSV(t){
+ const rows=reportRows(t),clean=v=>String(v??'').replace(/[\t\r\n]+/g,' ');
+ return [HEAD,...rows.map(rowCells),totalCells(rows)].map(r=>r.map(clean).join('\t')).join('\n');
+}
+function buildHTML(t){
+ const rows=reportRows(t);
+ const cell=(c,i)=>'<td'+(i>3&&i!==14&&i!==16?' class="n"':'')+'>'+esc(typeof c==='number'&&i>3?plain(c):c)+'</td>';
+ const sig=['出差人','單位主管','主辦人事人員','主辦會計人員','機關首長或授權代簽人'];
+ return '<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>國內出差旅費報告表 '+esc(t.title)+'</title><style>@page{size:A4 landscape;margin:12mm}body{font:12px/1.4 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#000;background:#fff;margin:16px}h1{text-align:center;font-size:20px;margin:0 0 10px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #000;padding:4px 5px;vertical-align:top}th{font-weight:600;background:#f2f2f2}td.n{text-align:right;white-space:nowrap}.info{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 16px;margin-bottom:8px}.sig td{height:56px;width:20%}.sig th{width:20%}p{font-size:11px;color:#444}tr.tot td{font-weight:700}</style></head><body>'+
+ '<h1>國內出差旅費報告表</h1><div class="info">'+headInfo(t).map(([k,v])=>'<div><b>'+esc(k)+'：</b>'+esc(v||'')+'</div>').join('')+'</div>'+
+ '<table><thead><tr>'+HEAD.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+rowCells(r).map(cell).join('')+'</tr>').join('')+'<tr class="tot">'+totalCells(rows).map(cell).join('')+'</tr></tbody></table>'+
+ '<table class="sig" style="margin-top:12px"><tr>'+sig.map(s=>'<th>'+s+'</th>').join('')+'</tr><tr>'+sig.map(()=>'<td></td>').join('')+'</tr></table>'+
+ '<p>本表由「出差費隨手記」依國內出差旅費報支要點附表二欄位整理，送出前請依機關規定格式核對。</p></body></html>';
+}
+function itemName(e){
+ if(e.type==='transport')return (e.dir!=='其他'?e.dir:'')+e.mode+(MODE[e.mode].rate&&e.km?e.km+'公里':'')+' '+(e.from||'?')+'→'+(e.to||'?');
+ if(e.type==='lodging')return '住宿'+(e.nights>1?e.nights+'晚':'')+(e.hol?'（假日）':'');
+ return '雜費';
+}
+function dayLines(t){
+ const es=t.entries.filter(e=>e.type!=='note').sort(cmpE),dates=[...new Set(es.map(e=>e.date))];
+ return dates.map(d=>{const day=es.filter(e=>e.date===d);return md(d)+' '+day.map(e=>itemName(e)+' '+money(e.amount)).join('、')+'　總計 '+money(day.reduce((a,e)=>a+e.amount,0))}).map(x=>x.replace(/[\r\n]+/g,' '));
+}
+function tripBlock(t){
+ const head='【'+(t.title||'（未填事由）')+(t.place?'・'+t.place:'')+'】'+t.start.replace(/-/g,'/')+(t.end!==t.start?'–'+t.end.slice(5).replace('-','/'):'');
+ const L=dayLines(t);
+ return [head,...(L.length?L:['（還沒有花費紀錄）']),'小計 '+money(totals(t).all)];
+}
+function buildLines(trips){
+ const L=[],amt={transport:[],lodging:[],misc:[]};
+ trips.forEach((t,i)=>{if(i)L.push('');const b=tripBlock(t);L.push(...(trips.length>1?b:b.slice(0,-1)));for(const e of t.entries.filter(e=>e.type!=='note').sort(cmpE))amt[e.type].push(e.amount)});
+ if(!trips.length)L.push('還沒有出差紀錄。');
+ L.push('');
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ for(const [k,l] of [['transport','交通'],['lodging','住宿'],['misc','雜費']]){
+  const a=amt[k];
+  L.push(l+' '+money(sum(a))+(a.length>1?' = '+a.map(plain).join(' + '):''));
+ }
+ const all=sum(amt.transport)+sum(amt.lodging)+sum(amt.misc);
+ L.push((trips.length>1?'全部 '+trips.length+' 趟':'')+'總計 '+money(all)+' = '+[sum(amt.transport),sum(amt.lodging),sum(amt.misc)].map(plain).join(' + '));
+ return L.join('\r\n');
+}
+const allTripsAsc=()=>sortedTrips().slice().reverse();
+function buildNotes(t){
+ const lines=['出差事由：'+t.title,'地點：'+t.place,'日期：'+t.start+' 至 '+t.end,'','【筆記】',t.note||'（無）','','【各筆備註】'];
+ for(const e of t.entries.slice().sort(cmpE))if(e.memo)lines.push(e.date+' '+TYPE[e.type][1]+(e.type==='transport'?' '+e.mode+' '+e.from+'→'+e.to:'')+'：'+e.memo);
+ return lines.join('\r\n');
+}
+
+/* ---------- downloads / copy ---------- */
+let DL=null;
+/* 一般網頁：用瀏覽器內建下載（檔案直接存到這台裝置，不經過任何伺服器） */
+function localDL(){return{save:({filename,data})=>{const type=/\.json$/.test(filename)?'application/json':/\.csv$/.test(filename)?'text/csv':/\.html$/.test(filename)?'text/html':'text/plain';const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return Promise.resolve()}}}
+async function save(filename,data){
+ if(!DL){msg('這個畫面不能下載檔案，可以改用「複製」。');return}
+ try{await DL.save({filename,data});msg('已交給瀏覽器下載：'+filename)}
+ catch(e){const c=e&&e.code;msg(c==='declined'?'已取消下載。':c==='host_unavailable'?'這個 App 內不能存檔，請用瀏覽器打開這個網頁再下載，或改用「複製」。':'下載沒有成功，可以改用「複製」。')}
+}
+let msgEl=null;
+function msg(s){(msgEl||$('#x-msg')).textContent=s}
+function copy(text,ok){navigator.clipboard.writeText(text).then(()=>toast(ok),()=>toast('複製沒有成功，這個畫面不允許複製。'))}
+const safeName=s=>String(s||'出差').replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,40);
+
+/* ---------- toast ---------- */
+let tTimer=0;
+function toast(text,undo){
+ const el=$('#toast');el.innerHTML='';const sp=document.createElement('span');sp.textContent=text;el.appendChild(sp);
+ if(undo){const b=document.createElement('button');b.type='button';b.textContent='復原';b.onclick=()=>{undo();el.hidden=true};el.appendChild(b)}
+ el.hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{el.hidden=true},undo?6000:3500);
+}
+
+/* ---------- render ---------- */
+function setVal(id,v){const el=$(id);if(document.activeElement!==el&&el.value!==v)el.value=v}
+function quickBtns(){return TYPES.map(([k,l,c])=>'<button type="button" data-add="'+k+'" style="--c:'+c+'">'+l+'<small>'+({transport:'車資',lodging:'旅館',misc:'雜支',note:'文字'})[k]+'</small></button>').join('')}
+function render(soft){
+ $('#home').hidden=S.view!=='home';$('#trip').hidden=S.view!=='trip';
+ if(S.view==='trip'&&!S.trips[S.tripId]){S.view='home';$('#home').hidden=false;$('#trip').hidden=true}
+ if(S.view==='home')renderHome();else renderTrip();
+ ['name','job','grade','office'].forEach(k=>setVal('#p-'+k,S.profile[k]||''));
+ renderPlaces();
+}
+function renderHome(){
+ const c=currentTrip(),ts=sortedTrips();
+ if(c){
+  const tt=totals(c),dayTot=c.entries.filter(e=>e.type!=='note'&&e.date===today()).reduce((s,e)=>s+e.amount,0);
+  $('#now').innerHTML='<div class="card"><div class="muted">'+esc(status(c).txt)+'・'+esc(md(c.start))+(c.end!==c.start?' – '+esc(md(c.end)):'')+'</div><h3>'+esc(c.title||'（未填事由）')+(c.place?'・'+esc(c.place):'')+'</h3><div class="big">'+money(tt.all)+'</div><div class="muted">今天記了 '+money(dayTot)+'</div><div class="quick" data-trip="'+esc(c.id)+'">'+quickBtns()+'</div><div class="btns"><button type="button" data-open="'+esc(c.id)+'">看這趟全部明細</button></div></div>';
+ }else{
+  $('#now').innerHTML='<div class="card empty"><h3>'+(ts.length?'目前沒有進行中的出差':'還沒有出差紀錄')+'</h3><p class="muted">出發前先開一趟，路上每花一筆就按一下記下來；回來報帳時這裡會幫你排好報告表。</p><div class="btns"><button type="button" class="pri" data-new="1">＋ 開始記這趟出差</button></div></div>';
+ }
+ $('#list').innerHTML=ts.length?ts.map(t=>{const st=status(t);return '<button type="button" class="trow" data-open="'+esc(t.id)+'"><span><b>'+esc(t.title||'（未填事由）')+'</b><br><span class="muted">'+esc(md(t.start))+(t.end!==t.start?' – '+esc(md(t.end)):'')+(t.place?'・'+esc(t.place):'')+'</span><br><span class="tag '+st.k+'">'+esc(st.txt)+'</span></span><span class="amt">'+money(totals(t).all)+'</span></button>'}).join(''):'<p class="muted">新增的出差會列在這裡，最新的在上面。</p>';
+}
+function renderTrip(){
+ const t=S.trips[S.tripId];
+ setVal('#t-title',t.title);setVal('#t-place',t.place);renderTripChips(t);setVal('#t-start',t.start);setVal('#t-end',t.end);setVal('#t-note',t.note);
+ $('#t-claimed').checked=t.claimed;
+ const tt=totals(t),max=Math.max(1,tt.transport,tt.lodging,tt.misc),st=status(t);
+ $('#t-sum').innerHTML='<div class="sum"><div class="tot">'+money(tt.all)+'</div>'+[['交通費',tt.transport,'#0a5cff'],['住宿費',tt.lodging,'#0e1116'],['雜費',tt.misc,'#ffb400']].map(([l,v,c])=>'<span>'+l+' '+money(v)+'</span><div class="bar"><i style="--c:'+(c==='#0e1116'?'var(--ink)':c)+';width:'+(v/max*100).toFixed(1)+'%"></i></div>').join('')+'</div><p class="muted">'+(diff(t.start,t.end)+1)+' 天・<span class="tag '+st.k+'">'+esc(st.txt)+'</span></p>';
+ $('#t-quick').innerHTML=quickBtns();$('#t-quick').dataset.trip=t.id;
+ const es=t.entries.slice().sort(cmpE),dates=[...new Set(es.map(e=>e.date))];
+ $('#t-list').innerHTML=dates.length?dates.map(d=>{
+  const day=es.filter(e=>e.date===d),sum=day.reduce((s,e)=>s+(e.type==='note'?0:e.amount),0);
+  return '<div class="day"><h4><span>'+esc(md(d))+'</span><span class="muted">'+money(sum)+'</span></h4>'+day.map(e=>{
+   const c=e.type==='transport'?MODE[e.mode].c:e.type==='lodging'?'var(--ink)':TYPE[e.type][2];
+   let title,sub=[];
+   if(e.type==='transport'){title=(e.dir==='其他'?'':e.dir+'・')+e.mode+'　'+(e.from||'?')+' → '+(e.to||'?');if(e.km)sub.push(e.km+' 公里')}
+   else if(e.type==='lodging'){title='住宿'+(e.nights>1?' '+e.nights+' 晚':'')+(e.hol?'（假日）':'')}
+   else if(e.type==='misc')title='雜費';else title='筆記';
+   if(e.type!=='note')sub.push(e.receipt?'有單據'+(e.rno?' '+e.rno:''):'沒單據');
+   if(e.memo)sub.push(e.memo);
+   const w=warnings(t,e);
+   return '<button type="button" class="st'+(e.type==='note'?' note':'')+'" data-edit="'+esc(e.id)+'" style="--c:'+c+'"><span class="dot"></span><span class="t">'+esc(title)+'</span><span class="a">'+(e.type==='note'?'':money(e.amount))+'</span><span class="s">'+esc(sub.join('・'))+w.map(x=>'<span class="warn">'+esc(x)+'</span>').join('')+'</span></button>';
+  }).join('')+'</div>';
+ }).join(''):'<p class="muted" style="margin-top:16px">還沒有紀錄。上面四個按鈕，花一筆就記一筆。</p>';
+ $('#t-txtprev').textContent=buildLines([t]).replace(/\r/g,'');
+ renderReport(t);
+}
+function renderTripChips(t){
+ const chips=(k,field)=>t[field]?'':(S.saved[k].length?'<span>常用：</span>':'')+S.saved[k].slice(0,6).map(v=>'<button type="button" data-tfill="'+field+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join('');
+ $('#t-titlechips').innerHTML=chips('title','title');$('#t-destchips').innerHTML=chips('dest','place');
+}
+function renderPlaces(){
+ const opt=a=>a.map(p=>'<option value="'+esc(p)+'">').join('');
+ const pl=[...new Set([S.profile.office||'新竹市',...S.saved.place])];
+ $('#places').innerHTML=opt(pl);$('#titles').innerHTML=opt(S.saved.title);$('#dests').innerHTML=opt(S.saved.dest);
+ renderSaved();
+}
+
+/* ---------- navigation ---------- */
+function openTrip(id){S.view='trip';S.tripId=id;render();scrollTo(0,0)}
+function goHome(){S.view='home';S.tripId=null;render();scrollTo(0,0)}
+function newTrip(){
+ const td=today(),t={id:uid(),kind:'trip',title:'',place:'',start:td,end:td,note:'',claimed:false,entries:[],created:Date.now(),updated:0};
+ touch(t);openTrip(t.id);setTimeout(()=>$('#t-title').focus(),50);
+}
+
+/* ---------- entry sheet ---------- */
+let ed={tripId:null,id:null,type:'transport',dir:'去程',mode:'高鐵',holTouched:false};
+function segs(){
+ $('#f-types').innerHTML=TYPES.map(([k,l])=>'<button type="button" data-type="'+k+'" aria-pressed="'+(ed.type===k)+'">'+l+'</button>').join('');
+ $('#f-dirs').innerHTML=DIRS.map(d=>'<button type="button" data-dir="'+d+'" aria-pressed="'+(ed.dir===d)+'">'+d+'</button>').join('');
+ $('#f-modes').innerHTML=MODES.map(m=>'<button type="button" data-mode="'+m.k+'" style="--c:'+m.c+'" aria-pressed="'+(ed.mode===m.k)+'">'+m.k+'</button>').join('');
+ $('#ef').dataset.t=ed.type;
+ $('#kmRow').hidden=!MODE[ed.mode].rate;
+ $('#f-ret').hidden=!(ed.type==='transport'&&ed.dir==='去程');
+ $('#memoLbl').textContent=ed.type==='note'?'筆記內容':'備註';
+ $('#f-amt').placeholder=ed.type==='misc'?'每日上限 400':'0';
+ renderPicks();
+}
+function renderPicks(){
+ let list=[];
+ if(ed.type==='transport')list=S.saved.route.slice().sort(byUse).slice(0,10).map(v=>({v,label:v.mode+' '+(v.from||'?')+'→'+(v.to||'?')+(v.amount?' '+money(v.amount):'')}));
+ else if(ed.type==='lodging'||ed.type==='misc')list=S.saved.item.filter(v=>v.type===ed.type).sort(byUse).slice(0,8).map(v=>({v,label:money(v.amount)+(v.memo?' '+v.memo:'')}));
+ $('#f-picks').innerHTML=list.length?'<span>常用：</span>'+list.map((o,i)=>'<button type="button" data-pick="'+i+'">'+esc(o.label)+'</button>').join(''):'';
+ $('#f-picks').__top=list;
+ renderPChips();
+}
+let pf='from';
+function renderPChips(){
+ if(ed.type!=='transport'){$('#f-pchips').innerHTML='';return}
+ const cur=$('#f-'+pf).value,pl=[...new Set([S.profile.office||'新竹市',...S.saved.place])].filter(v=>v!==cur).slice(0,10);
+ $('#f-pchips').innerHTML=pl.length?'<span>填入'+(pf==='from'?'起點':'迄點')+'：</span>'+pl.map(v=>'<button type="button" data-pfill="'+esc(v)+'">'+esc(v)+'</button>').join(''):'';
+}
+function readForm(){
+ return {type:ed.type,dir:ed.dir,mode:ed.mode,date:$('#f-date').value,from:$('#f-from').value.trim(),to:$('#f-to').value.trim(),km:$('#f-km').value,amount:$('#f-amt').value,receipt:$('#f-receipt').checked,rno:$('#f-rno').value.trim(),nights:$('#f-nights').value,hol:$('#f-hol').checked,memo:$('#f-memo').value,holTouched:ed.holTouched};
+}
+function fillForm(v){
+ ed.type=v.type||'transport';ed.dir=v.dir||'去程';ed.mode=v.mode||'高鐵';ed.holTouched=!!v.holTouched;
+ $('#f-date').value=v.date||today();$('#f-from').value=v.from||'';$('#f-to').value=v.to||'';$('#f-km').value=v.km||'';
+ $('#f-amt').value=v.amount===''||v.amount==null||v.amount===0?'':v.amount;$('#f-receipt').checked=!!v.receipt;$('#f-rno').value=v.rno||'';
+ $('#f-nights').value=v.nights||1;$('#f-hol').checked=!!v.hol;$('#f-memo').value=v.memo||'';
+ segs();checkWarn();
+}
+function defaultDate(t){const td=today();return td>=t.start&&td<=t.end?td:(td<t.start?t.start:t.end)}
+function isHolNight(s){const d=pd(s).getDay();return d===5||d===6}
+function openSheet(tripId,id,preset){
+ const t=S.trips[tripId];if(!t)return;
+ ed.tripId=tripId;ed.id=id||null;
+ const e=id?t.entries.find(x=>x.id===id):null;
+ let v;
+ if(preset)v=preset;
+ else if(e)v={...e,holTouched:true};
+ else{
+  const type=ed.nextType||'transport',date=defaultDate(t);
+  const office=S.profile.office||'新竹市';
+  v={type,date,dir:'去程',mode:'高鐵',from:type==='transport'?office:'',to:'',nights:1,hol:isHolNight(date),receipt:type==='lodging',memo:''};
+ }
+ $('#f-del').hidden=!e;$('#f-del').textContent='刪除';delArm=false;pf=v.from?'to':'from';
+ fillForm(v);
+ $('#sheet').hidden=false;
+ setTimeout(()=>{const f=v.type==='note'?$('#f-memo'):v.type==='transport'&&!v.amount?($('#f-picks').children.length?null:(v.from?$('#f-to'):$('#f-from'))):$('#f-amt');f&&f.focus({preventScroll:true})},60);
+}
+function closeSheet(){$('#sheet').hidden=true;ed.tripId=null;ed.id=null}
+function formEntry(){
+ const v=readForm(),base=ed.id?S.trips[ed.tripId].entries.find(x=>x.id===ed.id):null;
+ const e=sanitizeEntry({...v,id:ed.id||uid(),time:base?base.time:nowHM(),created:base?base.created:Date.now()});
+ if(e.type==='transport'&&MODE[e.mode].rate&&e.km&&!num(v.amount))e.amount=Math.round(e.km*MODE[e.mode].rate);
+ if(e.type==='note'){e.amount=0;e.receipt=false;e.rno=''}
+ if(e.type!=='transport'){e.from='';e.to='';e.km=0}
+ if(e.type!=='lodging'){e.nights=1;e.hol=false}
+ return e;
+}
+function checkWarn(){
+ const t=S.trips[ed.tripId];if(!t){$('#f-warn').innerHTML='';return}
+ const e=formEntry(),w=warnings(t,e);
+ if(e.type==='lodging')w.push('出差地距機關 60 公里以上、而且實際住宿才能報住宿費。');
+ $('#f-warn').innerHTML=w.map(x=>'<span class="warn">'+esc(x)+'</span>').join('');
+}
+function saveEntry(andReturn){
+ const t=S.trips[ed.tripId];if(!t)return;
+ const e=formEntry();
+ if(e.type==='note'&&!e.memo.trim()){toast('筆記還沒寫內容。');$('#f-memo').focus();return}
+ if(e.type!=='note'&&!(e.amount>0)){toast('金額還沒填。');$('#f-amt').focus();return}
+ const i=t.entries.findIndex(x=>x.id===e.id);
+ if(i>=0)t.entries[i]=e;else t.entries.push(e);
+ let ext='';
+ if(e.type!=='note'){if(e.date<t.start){t.start=e.date;ext='出差開始日改成 '+md(e.date)}if(e.date>t.end){t.end=e.date;ext='出差結束日改成 '+md(e.date)}}
+ touch(t);rememberEntry(e);
+ const tripId=ed.tripId;
+ closeSheet();
+ if(S.view==='trip')render();else render();
+ toast(ext?'已記下，'+ext+'。':'已記下 '+(e.type==='note'?'筆記':money(e.amount))+'。');
+ if(andReturn){
+  ed.nextType='transport';
+  openSheet(tripId,null,{type:'transport',dir:'回程',mode:e.mode,date:t.end,from:e.to,to:e.from,km:e.km||'',amount:e.amount,receipt:false,rno:'',memo:''});
+ }
+}
+let delArm=false,delTimer=0;
+function delEntry(){
+ if(!delArm){delArm=true;$('#f-del').textContent='再按一次確定刪除';clearTimeout(delTimer);delTimer=setTimeout(()=>{delArm=false;$('#f-del').textContent='刪除'},3000);return}
+ const t=S.trips[ed.tripId],i=t.entries.findIndex(x=>x.id===ed.id);if(i<0)return;
+ const [gone]=t.entries.splice(i,1);touch(t);closeSheet();render();
+ toast('已刪除一筆。',()=>{const tt=S.trips[t.id];if(!tt)return;tt.entries.push(gone);touch(tt);render()});
+}
+
+/* ---------- backup ---------- */
+function backupText(){return JSON.stringify({app:'出差費隨手記',v:1,exported:new Date().toISOString(),profile:S.profile,saved:S.saved,trips:Object.values(S.trips)})}
+function restore(text){
+ let j;try{j=JSON.parse(text)}catch(e){return '這不是備份檔的內容。'}
+ const list=Array.isArray(j?.trips)?j.trips:null;if(!list)return '找不到出差資料。';
+ let n=0;
+ for(const raw of list){if(!raw||!raw.id)continue;const t=sanitizeTrip(raw);const loc=S.trips[t.id];if(!loc||(t.updated||0)>(loc.updated||0)){S.trips[t.id]=t;saveLocal();queue(t.id);n++}}
+ if(j.profile&&typeof j.profile==='object'){for(const k of ['name','job','grade','office'])if(j.profile[k]&&!S.profile[k])S.profile[k]=String(j.profile[k]);saveLocal();queue('_profile')}
+ if(j.saved){S.saved=mergeSaved(S.saved,cleanSaved(j.saved));commitSaved()}
+ render();return '還原完成，加入或更新了 '+n+' 趟出差。';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.add){const host=b.closest('[data-trip]');ed.nextType=b.dataset.add;openSheet(host.dataset.trip);ed.nextType=null;return}
+ if(b.dataset.open){openTrip(b.dataset.open);return}
+ if(b.dataset.new){newTrip();return}
+ if(b.dataset.edit){ed.nextType=null;openSheet(S.tripId,b.dataset.edit);return}
+ if(b.dataset.type){ed.type=b.dataset.type;if(ed.type==='lodging'&&!ed.holTouched)$('#f-hol').checked=isHolNight($('#f-date').value);if(ed.type==='lodging'&&!ed.id&&!$('#f-receipt').checked)$('#f-receipt').checked=true;segs();checkWarn();return}
+ if(b.dataset.dir){const o=S.profile.office||'新竹市',f=$('#f-from'),to=$('#f-to');
+  if(!ed.id){if(b.dataset.dir==='回程'&&f.value===o&&!to.value){f.value='';to.value=o;pf='from'}else if(b.dataset.dir==='去程'&&to.value===o&&!f.value){to.value='';f.value=o;pf='to'}}
+  ed.dir=b.dataset.dir;segs();return}
+ if(b.dataset.pfill!=null){const el=$('#f-'+pf);el.value=b.dataset.pfill;if(pf==='from'&&!$('#f-to').value)pf='to';renderPChips();checkWarn();return}
+ if(b.dataset.tfill){const t=cur();if(!t)return;t[b.dataset.tfill]=b.dataset.v;$('#t-'+b.dataset.tfill).value=b.dataset.v;touch(t);addStr(b.dataset.tfill==='title'?'title':'dest',b.dataset.v);commitSaved();render();return}
+ if(b.dataset.unsave){unsave(b.dataset.unsave);return}
+ if(b.dataset.mode){ed.mode=b.dataset.mode;segs();checkWarn();return}
+ if(b.dataset.pick!=null){const o=$('#f-picks').__top[+b.dataset.pick];if(o){const v=o.v;if(ed.type==='transport'){ed.mode=v.mode;$('#f-from').value=v.from;$('#f-to').value=v.to;$('#f-km').value=v.km||''}else $('#f-memo').value=v.memo||'';$('#f-amt').value=v.amount||'';segs();checkWarn()}return}
+});
+$('#newTrip').onclick=newTrip;
+$('#back').onclick=goHome;
+$('#f-cancel').onclick=closeSheet;
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+$('#ef').addEventListener('submit',e=>{e.preventDefault();saveEntry(false)});
+$('#f-ret').onclick=()=>saveEntry(true);
+$('#f-del').onclick=delEntry;
+$('#f-swap').onclick=()=>{const a=$('#f-from').value;$('#f-from').value=$('#f-to').value;$('#f-to').value=a;renderPChips()};
+['from','to'].forEach(k=>{$('#f-'+k).addEventListener('focus',()=>{pf=k;renderPChips()});$('#f-'+k).addEventListener('change',renderPChips)});
+$('#f-pchips').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+$('#f-km').addEventListener('input',()=>{const r=MODE[ed.mode].rate;if(r){const k=num($('#f-km').value);$('#f-amt').value=k?Math.round(k*r):''}checkWarn()});
+$('#f-date').addEventListener('change',()=>{if(ed.type==='lodging'&&!ed.holTouched)$('#f-hol').checked=isHolNight($('#f-date').value);checkWarn()});
+$('#f-hol').addEventListener('change',()=>{ed.holTouched=true;checkWarn()});
+['#f-amt','#f-nights','#f-receipt'].forEach(s=>$(s).addEventListener('input',checkWarn));
+
+const cur=()=>S.trips[S.tripId];
+let noteT=0;
+['title','place'].forEach(k=>$('#t-'+k).addEventListener('input',e=>{const t=cur();if(!t)return;t[k]=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{touch(t);renderReport(t)},600)}));
+[['title','title'],['place','dest']].forEach(([k,sk])=>$('#t-'+k).addEventListener('change',e=>{if(addStr(sk,e.target.value))commitSaved();renderPlaces();const t=cur();if(t)renderTripChips(t)}));
+['start','end'].forEach(k=>$('#t-'+k).addEventListener('change',e=>{const t=cur();if(!t||!e.target.value)return;t[k]=e.target.value;if(t.end<t.start){if(k==='start')t.end=t.start;else t.start=t.end}touch(t);render()}));
+$('#t-claimed').addEventListener('change',e=>{const t=cur();if(!t)return;t.claimed=e.target.checked;touch(t);render()});
+$('#t-note').addEventListener('input',e=>{const t=cur();if(!t)return;t.note=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>touch(t),700)});
+$('#t-txt').addEventListener('change',async e=>{
+ const f=e.target.files[0],t=cur();e.target.value='';if(!f||!t)return;
+ if(f.size>150000){toast('這個文字檔太大了（超過 150 KB），請分開匯入。');return}
+ const txt=await f.text();t.note=(t.note?t.note.replace(/\s+$/,'')+'\n\n':'')+'── 匯入「'+f.name+'」 ──\n'+txt;touch(t);setVal('#t-note',t.note);$('#t-note').value=t.note;toast('已把文字檔內容加到筆記。');
+});
+$('#t-notedl').onclick=()=>{const t=cur();msgEl=$('#x-msg');save('出差筆記_'+t.start+'_'+safeName(t.title)+'.txt',buildNotes(t))};
+$('#t-notecp').onclick=()=>copy(buildNotes(cur()),'筆記已複製。');
+$('#x-html').onclick=()=>{const t=cur();msgEl=$('#x-msg');save('出差旅費報告表_'+t.start+'_'+safeName(t.title)+'.html',buildHTML(t))};
+$('#x-csv').onclick=()=>{const t=cur();msgEl=$('#x-msg');save('出差旅費報告表_'+t.start+'_'+safeName(t.title)+'.csv',buildCSV(t))};
+$('#t-txtdl').onclick=()=>{const t=cur();msgEl=$('#t-txtmsg');save('出差花費_'+t.start+'_'+safeName(t.title)+'.txt','\ufeff'+buildLines([t]))};
+$('#t-txtcp').onclick=()=>copy(buildLines([cur()]),'文字已複製，可以貼到記事本、LINE 或 Email。');
+$('#h-txtdl').onclick=()=>{msgEl=$('#h-msg');save('出差花費_全部_'+today()+'.txt','\ufeff'+buildLines(allTripsAsc()))};
+$('#h-txtcp').onclick=()=>copy(buildLines(allTripsAsc()),'全部出差的文字已複製。');
+$('#x-tsv').onclick=()=>copy(buildTSV(cur()),'表格已複製，可以直接貼到 Excel。');
+let tdelArm=false;
+$('#t-del').onclick=()=>{
+ const b=$('#t-del');
+ if(!tdelArm){tdelArm=true;b.textContent='再按一次確定刪除整趟';setTimeout(()=>{tdelArm=false;b.textContent='刪除這趟出差'},3000);return}
+ tdelArm=false;b.textContent='刪除這趟出差';
+ const t=cur();if(!t)return;const keep=clone(t);
+ delete S.trips[t.id];if(S.synced[t.id]&&!S.dels.includes(t.id))S.dels.push(t.id);saveLocal();queue(t.id);goHome();
+ toast('已刪除「'+(keep.title||'這趟出差')+'」。',()=>{GONE.delete(keep.id);S.dels=S.dels.filter(x=>x!==keep.id);touch(keep);render()});
+};
+['name','job','grade','office'].forEach(k=>$('#p-'+k).addEventListener('input',e=>{S.profile[k]=e.target.value;saveLocal();clearTimeout(noteT);noteT=setTimeout(()=>queue('_profile'),600)}));
+$('#bk-dl').onclick=()=>{msgEl=$('#bk-msg');save('出差費隨手記備份_'+today()+'.json',backupText())};
+$('#bk-cp').onclick=()=>copy(backupText(),'備份文字已複製，貼到記事本或寄給自己保存。');
+$('#bk-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#bk-msg').textContent=restore(await f.text())});
+$('#bk-in').onclick=()=>{const v=$('#bk-paste').value.trim();if(!v)return;$('#bk-msg').textContent=restore(v);$('#bk-paste').value=''};
+
+/* ---------- boot ---------- */
+function start(d){
+ loadLocal();
+ for(const id of Object.keys(S.trips))S.trips[id]=sanitizeTrip(S.trips[id]);
+ if(!S.profile.v){if(!S.profile.office||S.profile.office==='新竹市政府')S.profile.office='新竹市';S.profile.v=2;saveLocal()}
+ if(!S.saved)seedSaved();
+ if(d&&d.view==='trip'&&S.trips[d.tripId]){S.view='trip';S.tripId=d.tripId}
+ render();
+ if(d&&d.draft&&S.trips[d.draft.tripId]){openSheet(d.draft.tripId,d.draft.id,d.draft.vals);ed.id=d.draft.id||null}
+ if(!hasLS)setSync('local');
+ initDb();
+ DL=localDL();
+}
+start({});
+}
+</script>
+
+<!-- ===== NoUploadWeb：說明區（給使用者看，也讓搜尋引擎看得懂這個網頁在做什麼） ===== -->
+<div class="nuwx" id="nuwx">
+  <article class="nuwx-info">
+    <section>
+      <h2>出差費隨手記怎麼用</h2>
+      <ol>
+        <li>出發前按「＋ 新增一趟出差」，填出差事由、地點和日期。</li>
+        <li>路上每花一筆，就按「交通」「住宿」「雜費」或「筆記」記下來；記去程時可以按「儲存並記回程」，回程自動起訖對調。</li>
+        <li>填過的地點、路線和金額會記成常用清單，下次點一下就帶入。</li>
+        <li>回來報帳時打開那一趟，下方已經排好「國內出差旅費報告表」，可以下載可列印的報告表、CSV，或複製表格貼到 Excel。</li>
+        <li>報完帳勾選「這趟已經報帳了」，首頁就不會再提醒報帳期限。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>特色</h2>
+      <ul>
+        <li><strong>照報告表欄位整理：</strong>交通費依飛機及高鐵、汽車及捷運、火車等欄位自動分好，雜費、住宿費分開加總。</li>
+        <li><strong>超過上限會提醒：</strong>雜費每日 400 元、住宿平日 3,500 元／假日 4,500 元，超過時顯示提醒（只提醒，不擋存檔）。</li>
+        <li><strong>報帳期限倒數：</strong>出差結束後 15 天內要報帳，首頁會顯示剩幾天。</li>
+        <li><strong>沒網路也能記：</strong>打開過一次之後，在高鐵上收訊不好也能記帳。</li>
+        <li><strong>資料不上傳：</strong>所有紀錄只存在你的瀏覽器。</li>
+      </ul>
+    </section>
+    <section class="nuwx-faq">
+      <h2>常見問題</h2>
+      <h3>我的紀錄存在哪裡？換手機還會在嗎？</h3>
+      <p>紀錄只存在你自己這台裝置的瀏覽器裡，不會上傳到任何伺服器。換手機、換瀏覽器或清除瀏覽器資料，紀錄就會不見。換之前請到「設定與說明 → 備份與換手機」按「下載備份檔」，到新手機再「從備份檔還原」。</p>
+      <h3>報告表可以直接交出去嗎？</h3>
+      <p>表格是依國內出差旅費報支要點附表二的欄位整理，方便你謄寫或貼到機關的表格。送出前請照機關規定的格式核對，簽名欄要親簽。</p>
+      <h3>報支規定是依據什麼？</h3>
+      <p>依行政院修正、114 年 1 月 1 日生效的國內出差旅費報支要點。各機關若有補充規定，以機關會計單位的說明為準。</p>
+      <h3>沒有網路可以用嗎？</h3>
+      <p>可以。打開過一次之後，沒有網路也能開啟和記帳。</p>
+      <h3>要收費或註冊嗎？</h3>
+      <p>不用，免費使用，也不需要註冊。</p>
+    </section>
+  </article>
+
+  <!--
+    ===== 廣告空位 =====
+    之後若要放廣告，把廣告程式碼放進下面這個 div 裡。
+    ・刻意放在頁面最下方，遠離操作按鈕，避免誤觸。
+    ・現在是空的，不會顯示（.nuwx-ad:empty 隱藏）。
+    ・放廣告後建議幫它設定 min-height，避免載入時畫面跳動。
+    ・sw.js 不會攔截或快取廣告網域，不用改 sw.js。
+  -->
+  <div class="nuwx-ad" id="adSlot"></div>
+
+  <!-- ===== 頁尾：加到主畫面說明（不會自動跳出安裝提示） ===== -->
+  <footer class="nuwx-foot">
+    <h2>加到手機主畫面</h2>
+    <p><strong>iPhone / iPad：</strong>用 Safari 開啟本頁 → 點「分享」按鈕 → 選「加入主畫面」。</p>
+    <p><strong>Android：</strong>用 Chrome 開啟本頁 → 點右上角選單「⋮」→ 選「安裝應用程式」或「加到主畫面」。</p>
+    <p><strong>電腦：</strong>用 Chrome 或 Edge 開啟本頁 → 網址列右邊的「安裝」圖示。</p>
+    <button type="button" class="nuwx-install" id="nuwxInstall" hidden>安裝到主畫面</button>
+    <p>加到主畫面後，點圖示就能像 App 一樣全螢幕開啟，沒網路也能用。</p>
+  </footer>
+<!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
+<div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
+</div>
+<script src="/shared/nuw.js" defer></script>
+<script>
+/* NoUploadWeb：安裝按鈕只放在頁尾，不主動跳出；註冊 Service Worker（離線可用） */
+(function () {
+  var deferred = null, btn = document.getElementById('nuwxInstall');
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (btn) btn.hidden = false; });
+  if (btn) btn.addEventListener('click', function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.hidden = true; }); });
+  window.addEventListener('appinstalled', function () { if (btn) btn.hidden = true; });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+})();
+</script>
+</body>
+</html>
